@@ -55,18 +55,18 @@ import java.util.Date
 import java.util.Locale
 import java.util.UUID
 
-// --- 1. MODERN RED THEME ---
+// --- 1. MODERN  ---
 val BrandRed = Color(0xFFE31837)      // สีแดงหลัก
 val BrandRedLight = Color(0xFFFFEBEE) // สีแดงอ่อนสำหรับพื้นหลังเบาๆ
 val SoftGray = Color(0xFFF8F9FA)      // สีพื้นหลังแอป
 val PriceColor = Color(0xFFEE4D2D)    // สีส้มแดงสำหรับราคา
 
-// --- 2. DATA MODELS (คงเดิม) ---
+// --- 2. DATA MODELS  ---
 data class Product(val id: Int, val title: String, val price: Double, val description: String, val category: String, val image: String)
 data class CartItem(val product: Product, var quantity: Int, var isSelected: Boolean = true)
 data class Order(val id: String, val date: String, val items: List<CartItem>, val totalAmount: Double)
 
-// --- 3. API & DATA MANAGER (คงเดิม) ---
+// --- 3. API & DATA MANAGER  ---
 interface ApiService { @GET("products") suspend fun getProducts(): List<Product> }
 object RetrofitClient {
     private const val BASE_URL = "https://fakestoreapi.com/"
